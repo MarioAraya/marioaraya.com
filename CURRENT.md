@@ -4,55 +4,58 @@
 
 ## En progreso
 
-### Inicialización del proyecto Next.js
+### Implementación del sitio — Fase 1
 
-Spec y docs de aprendizaje listos. Proyecto aún sin código Next.js — próximo paso es crear el proyecto con `create-next-app`.
+Proyecto inicializado y configurado. Próximo paso: construir la estructura real (data, layout, componentes).
 
 **Contexto recopilado:**
-- Stack: Next.js 15 App Router + TypeScript + Tailwind v4 + next-themes
-- `output: 'export'` → build estático, nginx en Docker, sin Node en runtime
-- Blog con MDX + `generateStaticParams` (Fase 3, no en v1)
-- Skills: tiers Experto/Intermedio/Básico (no números, más creíble para reclutadores)
-- Dark mode desde el inicio con `next-themes`
+- Next.js 15 App Router + TypeScript + Tailwind v4 + next-themes instalados
+- `output: 'export'` configurado → build estático en `out/`, sin Node en runtime
+- Repo propio en Gitea: `http://192.168.0.103:3000/maaya/marioaraya.com` (rama `main`)
+- Build pasa limpio (`npm run build` → `○ /` static)
 
 **Decisiones tomadas:**
-- Next.js en lugar de Astro — mejor para aprender SSR/App Router
-- Cada feature introduce un concepto, documentado en `_learn/` con diagramas Mermaid
-- Tiers de skills en lugar de rating numérico (4/10 se ve arbitrario)
+- Next.js en lugar de Astro — mejor para aprender App Router/SSR
+- Skills por tiers (Experto/Intermedio/Básico) en lugar de rating numérico
 - Blog en Fase 3, no en v1
+- Dark mode desde el inicio con `next-themes` + Tailwind `darkMode: 'class'`
+- Sin librerías de UI externas (no shadcn, no MUI)
+- `marioaraya.com` es repo independiente (no parte del monorepo `dev/`)
 
 **Preguntas pendientes antes de continuar:**
-1. ¿Hay diseño visual de referencia? (Figma, screenshot, sitio similar como brittanychiang.com)
-2. ¿Cuál es la fuente/tipografía preferida? (Inter es el default de Next.js)
+1. ¿Hay diseño visual de referencia? (Figma, screenshot, sitio similar)
+2. ¿Tipografía preferida? (Inter es el default de Next.js)
 
 ## Completado esta sesión
 
-- [x] SPEC.md actualizado para Next.js (skills, blog, dark mode, estructura)
-- [x] CLAUDE.md actualizado con reglas Next.js
-- [x] `_learn/01-app-router.md` — estructura de rutas + diagrama
-- [x] `_learn/02-server-vs-client.md` — Server vs Client Components + diagramas
-- [x] `_learn/03-rendering-modes.md` — Static vs Dynamic + generateStaticParams
-- [x] `_learn/04-metadata-api.md` — SEO con Metadata API
-- [x] `_learn/05-static-params.md` — blog con generateStaticParams
+- [x] SPEC.md — spec completa con Next.js, skills tiers, blog, dark mode, fases
+- [x] CLAUDE.md — reglas de operación (Server/Client Components, iframe lazy, etc.)
+- [x] `_learn/` — 5 docs con diagramas Mermaid: App Router, Server vs Client, rendering modes, Metadata API, generateStaticParams
+- [x] Repo Gitea creado: `http://192.168.0.103:3000/maaya/marioaraya.com`
+- [x] `npx create-next-app@latest` — Next.js 15, TypeScript, Tailwind v4, App Router
+- [x] `next-themes` instalado
+- [x] `next.config.ts` con `output: 'export'`
+- [x] Build limpio verificado
+- [x] 2 commits pusheados a Gitea (`main`)
 
 ## Pendiente (próximos pasos inmediatos)
 
-- [ ] `npx create-next-app@latest . --typescript --tailwind --app --src-dir --import-alias "@/*"`
-- [ ] Instalar dependencias: `next-themes`
-- [ ] Configurar `next.config.ts` con `output: 'export'`
-- [ ] Configurar `tailwind.config.ts` con `darkMode: 'class'`
-- [ ] Crear `src/data/skills.ts` + `src/data/projects.ts`
-- [ ] Implementar `ThemeProvider.tsx` (Client Component, wrappea next-themes)
-- [ ] Implementar `BaseLayout` en `src/app/layout.tsx` con fuentes + ThemeProvider
-- [ ] Implementar `Hero.tsx` (Server Component)
-- [ ] Implementar `SkillsSection.tsx` (Server Component)
-- [ ] Implementar `ProjectCard.tsx` (Server Component)
-- [ ] Implementar `DemoModal.tsx` (Client Component, iframe lazy)
-- [ ] Implementar `DarkToggle.tsx` (Client Component)
+- [ ] Limpiar archivos default de Next.js (SVGs en `public/`, contenido boilerplate de `page.tsx`, `globals.css`)
+- [ ] Crear `src/data/projects.ts` — 5 proyectos (cines, timer, vgradio, cuerdas, ferias)
+- [ ] Crear `src/data/skills.ts` — tiers Experto/Intermedio/Básico
+- [ ] `src/components/ThemeProvider.tsx` — Client Component, wrappea next-themes
+- [ ] `src/components/DarkToggle.tsx` — Client Component, toggle dark/light
+- [ ] `src/app/layout.tsx` — root layout con fuentes (next/font), ThemeProvider, nav, footer
+- [ ] `src/components/Hero.tsx` — Server Component, nombre + tagline + CTAs
+- [ ] `src/components/SkillsSection.tsx` — Server Component, tiers de skills
+- [ ] `src/components/ProjectCard.tsx` — Server Component, card sin iframe
+- [ ] `src/components/DemoModal.tsx` — Client Component, iframe lazy al clic
 - [ ] Conectar todo en `src/app/page.tsx`
 
 ## Notas
 
-- Docs de aprendizaje en `_learn/` usan Mermaid — renderiza en GitHub y VS Code (extensión)
-- Referencia de diseño sugerida: brittanychiang.com (el concepto, no copiar)
-- Stack de inspiración para portfolios dev: onepagelove.com, bestfolios.com
+- `create-next-app` falló primera vez por archivos existentes → solución: mover a /tmp, crear app, restaurar
+- `AGENTS.md` generado por create-next-app — puede borrarse
+- Tailwind v4 no usa `tailwind.config.ts` — dark mode se configura en `globals.css` con `@variant dark`
+- Referencia diseño: brittanychiang.com, onepagelove.com, bestfolios.com
+- `_learn/` usa Mermaid — renderiza en Gitea y VS Code
