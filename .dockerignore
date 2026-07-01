@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.git
+.gitignore
+Dockerfile
+.dockerignore
+npm-debug.log*
+_learn
+*.md
+.vscode
+.DS_Store
