@@ -4,58 +4,53 @@
 
 ## En progreso
 
-### Implementación del sitio — Fase 1
+### Fase 1 — sitio estático casi completo, falta CI + CV
 
-Proyecto inicializado y configurado. Próximo paso: construir la estructura real (data, layout, componentes).
+Home terminal/hacker completa. Falta pipeline de deploy (Drone CI) y el CV PDF.
 
 **Contexto recopilado:**
-- Next.js 15 App Router + TypeScript + Tailwind v4 + next-themes instalados
-- `output: 'export'` configurado → build estático en `out/`, sin Node en runtime
-- Repo propio en Gitea: `http://192.168.0.103:3000/maaya/marioaraya.com` (rama `main`)
-- Build pasa limpio (`npm run build` → `○ /` static)
+- Sitio Next.js 15 + Tailwind v4 + next-themes, `output: 'export'` → estático en `out/`
+- Rediseño completo a estética terminal (inspirado en nulltrace-two.vercel.app)
+- Repo Gitea propio: `http://192.168.0.103:3000/maaya/marioaraya.com` (rama `main`)
+- 7 commits pusheados, árbol limpio
 
-**Decisiones tomadas:**
-- Next.js en lugar de Astro — mejor para aprender App Router/SSR
-- Skills por tiers (Experto/Intermedio/Básico) en lugar de rating numérico
-- Blog en Fase 3, no en v1
-- Dark mode desde el inicio con `next-themes` + Tailwind `darkMode: 'class'`
-- Sin librerías de UI externas (no shadcn, no MUI)
-- `marioaraya.com` es repo independiente (no parte del monorepo `dev/`)
+**Decisiones tomadas (recién implementadas):**
+- Paleta terminal: bg `#0a0e14`, surface `#0f141d`/`#161d28`, fg `#e6edf3`, muted `#8b98a5`, **accent verde neón `#3ee87f`**, border `#1d2733`. Light mode = fallback invertido (accent `#0c8a4a`)
+- Fuente: **JetBrains Mono** (headings/chips/prompts) + Geist Sans (párrafos)
+- Dark = default (`defaultTheme="dark"`), light como toggle
+- Section headings = comandos shell (`ls -la ~/skills`, `cat /var/log/projects`)
+- Skills agrupados por proficiency como folders `ls -la` (`./expert`, `./daily-driver`, `./comfortable`, `./leveling-up`) — mapea "experiencia por tool"
+- DemoModal: iframe lazy real (src NUNCA en DOM inicial, verificado 0 iframes), portal, focus trap, Escape, scroll lock
+- CV: usuario lo exporta manual desde Word (no hay LibreOffice/pandoc local)
 
 **Preguntas pendientes antes de continuar:**
-1. ¿Hay diseño visual de referencia? (Figma, screenshot, sitio similar)
-2. ¿Tipografía preferida? (Inter es el default de Next.js)
+1. Colores: aproximados de screenshots (browser MCP desconectado, no pude eyedrop). ¿Ajustar el verde con hex exactos?
+2. `.drone.yml`: ¿deploy apunta a Contabo o primero probamos en homelab `.104`?
 
 ## Completado esta sesión
 
-- [x] SPEC.md — spec completa con Next.js, skills tiers, blog, dark mode, fases
-- [x] CLAUDE.md — reglas de operación (Server/Client Components, iframe lazy, etc.)
-- [x] `_learn/` — 5 docs con diagramas Mermaid: App Router, Server vs Client, rendering modes, Metadata API, generateStaticParams
-- [x] Repo Gitea creado: `http://192.168.0.103:3000/maaya/marioaraya.com`
-- [x] `npx create-next-app@latest` — Next.js 15, TypeScript, Tailwind v4, App Router
-- [x] `next-themes` instalado
-- [x] `next.config.ts` con `output: 'export'`
-- [x] Build limpio verificado
-- [x] 2 commits pusheados a Gitea (`main`)
+- [x] `create-next-app` — Next.js 15, TS, Tailwind v4, `output: 'export'` (commit 06e9d49)
+- [x] Layout + Nav + Footer + dark mode (next-themes, tokens semánticos) (d1c65c3)
+- [x] Rediseño terminal completo: Hero, SkillsSection (terminal window), ProjectCard, SectionHeading, data/skills.ts, data/projects.ts (322212a)
+- [x] DemoModal — iframe lazy accesible vía portal (0283d72)
+- [x] sitemap.ts + robots.ts (force-static) + og-image.png 1200×630 terminal (9b897e0)
+- [x] Dockerfile multi-stage + nginx.conf + .dockerignore (942adbe)
+- [x] Build limpio, lint limpio en cada commit
 
 ## Pendiente (próximos pasos inmediatos)
 
-- [ ] Limpiar archivos default de Next.js (SVGs en `public/`, contenido boilerplate de `page.tsx`, `globals.css`)
-- [ ] Crear `src/data/projects.ts` — 5 proyectos (cines, timer, vgradio, cuerdas, ferias)
-- [ ] Crear `src/data/skills.ts` — tiers Experto/Intermedio/Básico
-- [ ] `src/components/ThemeProvider.tsx` — Client Component, wrappea next-themes
-- [ ] `src/components/DarkToggle.tsx` — Client Component, toggle dark/light
-- [ ] `src/app/layout.tsx` — root layout con fuentes (next/font), ThemeProvider, nav, footer
-- [ ] `src/components/Hero.tsx` — Server Component, nombre + tagline + CTAs
-- [ ] `src/components/SkillsSection.tsx` — Server Component, tiers de skills
-- [ ] `src/components/ProjectCard.tsx` — Server Component, card sin iframe
-- [ ] `src/components/DemoModal.tsx` — Client Component, iframe lazy al clic
-- [ ] Conectar todo en `src/app/page.tsx`
+- [ ] `public/cv.pdf` — usuario exporta docx→PDF y lo deja ahí (link ya apunta a `/cv.pdf`)
+- [ ] `.drone.yml` — pipeline build imagen + push registry + deploy Contabo
+- [ ] Probar `docker build` local (requiere Docker Desktop encendido)
+- [ ] Configurar DNS + Traefik en Contabo para `marioaraya.com` (ver `../2_docs/DEPLOY-CONTABO.md`)
+- [ ] Fase 2: desplegar las 5 apps demo en subdominios; cada container debe permitir `frame-ancestors marioaraya.com` (CSP) para que el iframe del modal cargue
+- [ ] Links reales GitHub/LinkedIn en Nav/Footer (ahora placeholders `github.com/marioaraya`)
 
 ## Notas
 
-- `create-next-app` falló primera vez por archivos existentes → solución: mover a /tmp, crear app, restaurar
-- `AGENTS.md` generado por create-next-app — puede borrarse
-- Tailwind v4 no usa `tailwind.config.ts` — dark mode se configura en `globals.css` con `@variant dark`
-- Referencia diseño: brittanychiang.com, onepagelove.com, bestfolios.com
-- `_learn/` usa Mermaid — renderiza en Gitea y VS Code
+- **No pude testear docker build ni nginx** — Docker daemon apagado, nginx no instalado local. Config correcta por inspección; Drone CI valida al pushear
+- **X-Frame-Options SAMEORIGIN** en nginx.conf protege ESTE sitio. Las demos embebidas necesitan su propio CSP `frame-ancestors` permitiendo marioaraya.com (Fase 2)
+- Generar OG image: `rsvg-convert -w 1200 -h 630 scratchpad/og-image.svg -o public/og-image.png`
+- create-next-app falla si hay archivos existentes → mover a /tmp, crear, restaurar
+- metadata routes (sitemap/robots) con `output: 'export'` REQUIEREN `export const dynamic = "force-static"`
+- Verificación lazy iframe: `curl -s localhost:3000 | grep -c '<iframe'` debe dar 0
