@@ -2,6 +2,7 @@
 // matching the NULLTRACE project list style. Iframe demo modal lands later;
 // for now "ver demo" opens the live subdomain.
 import type { Project } from "@/data/projects";
+import DemoModal from "./DemoModal";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
@@ -30,14 +31,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       </ul>
 
       <div className="mt-5 flex flex-wrap items-center gap-5 font-mono text-sm">
-        <a
-          href={project.demoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-accent transition-opacity hover:opacity-80"
-        >
-          ./ver-demo →
-        </a>
+        <DemoModal demoUrl={project.demoUrl} title={project.title} />
         {project.repo && (
           <a
             href={project.repo}
